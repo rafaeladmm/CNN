@@ -1,40 +1,282 @@
-# Sanrio Characters Classifier API 🎀
+# 🎀 Hello Kitty World’s AI Vision
 
-Uma API de alta performance para classificação de imagens de personagens da Sanrio utilizando uma Rede Neural Convolucional (**CNN**) desenvolvida em **PyTorch** e integrada a um servidor de produção **Node.js (Express)**.
+Uma aplicação inteligente de classificação de imagens inspirada no universo Sanrio, utilizando uma Rede Neural Convolucional (**CNN**) desenvolvida em **PyTorch** com integração entre **React**, **Node.js** e **Python**.
 
-O projeto utiliza uma arquitetura híbrida de microsserviço em processo: o servidor Node.js gerencia as requisições HTTP e o upload de arquivos de forma assíncrona, enquanto mantém um processo secundário (**Worker Python**) em segundo plano via `child_process`. A comunicação entre Node.js e Python é feita via streams (`stdin`/`stdout`) usando JSON serializado, o que elimina o overhead de inicialização do PyTorch a cada requisição e garante inferências ultra-rápidas.
-
----
-
-## 🚀 Funcionalidades
-
-* **Inferência Persistente:** O modelo PyTorch é carregado apenas uma vez na inicialização, mantendo a API pronta para responder instantaneamente.
-* **Gerenciamento Automático de Recursos:** As imagens enviadas são processadas, validadas e deletadas automaticamente após a inferência para poupar espaço em disco.
-* **Suporte a Hardware Integrado:** Identifica e utiliza automaticamente **CUDA (GPU)** se disponível, mudando para **CPU** caso contrário.
-* **Top-K Predictions:** Retorna a classe mais provável e um ranking das 3 principais previsões com suas respectivas porcentagens de confiança.
-* **Validação de Uploads:** Proteção nativa por tamanho de arquivo (máx. 8MB) e filtros contra extensões inválidas (suporta apenas JPEG, PNG, WEBP e BMP).
+O sistema permite enviar imagens de personagens para que a inteligência artificial realize previsões automáticas com porcentagens de confiança em tempo real.
 
 ---
 
-## 🛠️ Arquitetura do Modelo (CNN)
+# ✨ Preview
 
-A rede neural contida no projeto possui uma arquitetura clássica e eficiente para visão computacional, composta por:
+## Interface inspirada no universo Hello Kitty
 
-1. **3 Camadas Convolucionais (`Conv2d`)** consecutivas com aumento gradual de canais (3 ➔ 32 ➔ 64 ➔ 128) para extração de características visuais.
-2. **Camadas de Batch Normalization (`BatchNorm2d`)** após cada convolução para acelerar a convergência e estabilizar o treinamento.
-3. **Camadas de Max-Pooling (`MaxPool2d`)** para redução de dimensionalidade espacial.
-4. **Camadas Totalmente Conectadas (`Linear`)** com **Dropout (0.2)** intercalado para mitigar problemas de *overfitting* (sobreajuste), mapeando os recursos extraídos para as 10 classes de saída.
+- 🎀 Tons pastéis
+- 💖 Layout moderno
+- 🧠 Classificação inteligente
+- 📊 Top previsões
+- 🖼️ Preview responsivo de imagens
+- ⚡ Inferência rápida
 
 ---
 
-## Execução
-Para iniciar o frontend, abra um segundo terminal:
+# 🚀 Tecnologias Utilizadas
 
-cd front
+## Frontend
 
+- React
+- Vite
+- CSS3
+
+## Backend
+
+- Node.js
+- Express
+- Multer
+- CORS
+
+## Inteligência Artificial
+
+- Python
+- PyTorch
+- Torchvision
+- Pillow
+
+---
+
+# 🧠 Como Funciona
+
+O projeto utiliza uma arquitetura híbrida:
+
+```text
+Frontend (React)
+        ↓
+API Node.js (Express)
+        ↓
+Worker Python (PyTorch)
+        ↓
+Modelo CNN (.pth)
+```
+
+O servidor Node.js recebe a imagem enviada pelo usuário e encaminha para um processo Python em segundo plano que mantém o modelo carregado em memória.
+
+Isso evita recarregar o modelo a cada requisição, tornando as inferências muito mais rápidas.
+
+---
+
+# 🎯 Funcionalidades
+
+- Upload de imagens
+- Preview automático da imagem
+- Classificação utilizando CNN
+- Exibição da classe prevista
+- Porcentagem de confiança
+- Top 3 previsões
+- Interface responsiva
+- Comunicação assíncrona Node ↔ Python
+- Validação de arquivos enviados
+- Exclusão automática de uploads temporários
+
+---
+
+# 🛠️ Arquitetura da CNN
+
+A rede neural foi construída utilizando:
+
+- Camadas convolucionais (`Conv2D`)
+- Batch Normalization
+- MaxPooling
+- Dropout
+- Camadas totalmente conectadas (`Linear`)
+
+## Fluxo da rede
+
+```text
+Imagem
+   ↓
+Convolução
+   ↓
+ReLU
+   ↓
+Pooling
+   ↓
+Flatten
+   ↓
+Dense Layers
+   ↓
+Classificação Final
+```
+
+---
+
+# 📂 Estrutura do Projeto
+
+```text
+CNN/
+│
+├── front/
+│   ├── src/
+│   ├── public/
+│   └── package.json
+│
+├── models_saved/
+│   └── model.pth
+│
+├── .runtime/
+│
+├── server.js
+├── package.json
+└── README.md
+```
+
+---
+
+# ▶️ Como Executar o Projeto
+
+## 1️⃣ Clone o repositório
+
+```bash
+git clone https://github.com/rafaeladmm/CNN.git
+```
+
+---
+
+## 2️⃣ Entre na pasta do projeto
+
+```bash
+cd CNN
+```
+
+---
+
+# ⚙️ Backend
+
+## 3️⃣ Instale as dependências Node.js
+
+```bash
 npm install
+```
 
+---
+
+## 4️⃣ Instale as bibliotecas Python
+
+```bash
+pip install torch torchvision pillow
+```
+
+---
+
+## 5️⃣ Execute o servidor
+
+```bash
+node server.js
+```
+
+Servidor disponível em:
+
+```text
+http://localhost:3000
+```
+
+---
+
+# 💻 Frontend
+
+Abra um novo terminal.
+
+## 6️⃣ Entre na pasta front
+
+```bash
+cd front
+```
+
+---
+
+## 7️⃣ Instale as dependências
+
+```bash
+npm install
+```
+
+---
+
+## 8️⃣ Execute o frontend
+
+```bash
 npm run dev
-## Feito com 💖 e fofura! Se esse projeto te ajudou, deixe uma ⭐ no GitHub!
+```
 
+Frontend disponível em:
+
+```text
+http://localhost:5173
+```
+
+---
+
+# 📸 Exemplo de Uso
+
+1. Faça upload de uma imagem
+2. Clique em "Classificar"
+3. Aguarde a inferência
+4. Veja:
+   - classe prevista
+   - porcentagem de confiança
+   - top previsões
+
+---
+
+# 🔒 Validações da API
+
+A API possui:
+
+- Limite máximo de 8MB por imagem
+- Suporte apenas para:
+  - JPG
+  - PNG
+  - WEBP
+  - BMP
+- Remoção automática dos arquivos enviados após inferência
+
+---
+
+# 📊 Resposta da API
+
+Exemplo de retorno:
+
+```json
+{
+  "ok": true,
+  "predictedClass": "Hello Kitty",
+  "confidence": 0.98,
+  "topPredictions": [
+    {
+      "class": "Hello Kitty",
+      "confidence": 0.98
+    },
+    {
+      "class": "My Melody",
+      "confidence": 0.01
+    },
+    {
+      "class": "Kuromi",
+      "confidence": 0.01
+    }
+  ]
+}
+```
+
+---
+
+# 🌸 Objetivo Acadêmico
+
+Este projeto foi desenvolvido com fins educacionais para estudo de:
+
+- Inteligência Artificial
+- Redes Neurais Convolucionais
+- Machine Learning
+- Visão Computacional
+- APIs REST
+- Integração Frontend + Backend
+- Processamento de imagens
 
